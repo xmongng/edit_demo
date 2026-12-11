@@ -1,5 +1,4 @@
-# Private PII data and model weights/outputs
-*PRIVATE*
+# Model weights and runtime outputs
 *.pt
 *.pth
 *.bin
