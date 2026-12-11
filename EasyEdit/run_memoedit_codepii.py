@@ -239,6 +239,8 @@ def main():
     parser.add_argument("--run-humaneval", action="store_true", help="Also run HumanEval pass@1 (Base & Edited)")
     parser.add_argument("--humaneval-input", type=Path, default=None, help="Optional local HumanEval JSONL")
     parser.add_argument("--humaneval-limit", type=int, default=None, help="Optional cap on HumanEval tasks")
+    parser.add_argument("--checkpoint-every", type=int, default=5, help="Save resume checkpoint every N batches (0 to disable)")
+    parser.add_argument("--resume", action="store_true", help="Resume from checkpoint_state.json / checkpoint_weights.pt in output-dir")
     parser.add_argument("--output-dir", type=Path, default=Path("edited_states_codepii"))
     args = parser.parse_args()
 
@@ -262,15 +264,42 @@ def main():
     editor = BaseEditor.from_hparams(hparams)
     orig_weights = snapshot_target_weights(editor.model, hparams)
 
-    metrics, edited_model, _ = editor.batch_edit(
-        prompts=prompts,
-        ground_truth=ground_truth,
-        target_new=target_new,
-        subject=subject,
-        keep_original_weight=False,
-    )
-
     args.output_dir.mkdir(parents=True, exist_ok=True)
+    ckpt_weights_path = args.output_dir / f"checkpoint_{cfg['data_dir']}_{args.split}_bs{args.batch_size}.pt"
+    ckpt_state_path = args.output_dir / f"checkpoint_{cfg['data_dir']}_{args.split}_bs{args.batch_size}.json"
+
+    start_idx = 0
+    if args.resume and ckpt_state_path.exists() and ckpt_weights_path.exists():
+        ckpt_state = json.loads(ckpt_state_path.read_text(encoding="utf-8"))
+        start_idx = int(ckpt_state["next_index"])
+        saved_weights = torch.load(ckpt_weights_path, map_location="cpu")
+        apply_target_weights(editor.model, saved_weights)
+        print(f"[RESUME] Loaded checkpoint from {ckpt_weights_path}; resuming at row {start_idx}/{len(rows)}")
+
+    edited_model = editor.model
+    chunk_rows = (args.checkpoint_every * args.batch_size) if args.checkpoint_every > 0 else len(rows)
+    for idx in range(start_idx, len(rows), chunk_rows):
+        end_idx = min(idx + chunk_rows, len(rows))
+        print(f"=== Editing rows {idx}..{end_idx - 1} / {len(rows)} ===", flush=True)
+        _, edited_model, _ = editor.batch_edit(
+            prompts=prompts[idx:end_idx],
+            ground_truth=ground_truth[idx:end_idx],
+            target_new=target_new[idx:end_idx],
+            subject=subject[idx:end_idx],
+            keep_original_weight=False,
+        )
+        if args.checkpoint_every > 0:
+            tmp_pt = ckpt_weights_path.with_suffix(".pt.tmp")
+            torch.save(snapshot_target_weights(edited_model, hparams), tmp_pt)
+            os.replace(tmp_pt, ckpt_weights_path)
+            tmp_json = ckpt_state_path.with_suffix(".json.tmp")
+            tmp_json.write_text(
+                json.dumps({"next_index": end_idx, "total": len(rows), "model": args.model, "split": args.split, "batch_size": args.batch_size}, indent=2),
+                encoding="utf-8",
+            )
+            os.replace(tmp_json, ckpt_state_path)
+            print(f"[CHECKPOINT] Saved at row {end_idx}/{len(rows)}", flush=True)
+
     edited_weights = snapshot_target_weights(edited_model, hparams)
     weights_path = args.output_dir / f"memoedit_{cfg['data_dir']}_{args.split}_bs{args.batch_size}.pt"
     torch.save(edited_weights, weights_path)
