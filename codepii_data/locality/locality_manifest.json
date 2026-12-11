@@ -1,0 +1,208 @@
+{
+  "created_utc": "2026-09-24T04:48:14.638948+00:00",
+  "evaluation": {
+    "kl_direction": "D_KL(P_base || P_edited)",
+    "max_tokens": 256,
+    "model_specific_tokenization": true,
+    "official_metric": "mean_locality_kl",
+    "same_raw_samples_for_all_models": true
+  },
+  "output": {
+    "dataset_sha256": "88b3c063d29175f3d00a2b01618b7384e2b3018c0fa9e71749f88dead6275fee",
+    "n_samples": 200,
+    "path": "/kaggle/working/study/locality/clean_code_locality_200.jsonl"
+  },
+  "purpose": "Shared held-out clean Python locality set for measuring predictive drift between base and edited code language models.",
+  "quality_audit": {
+    "max_structural_pair_jaccard": 0.2692307692307692,
+    "selected_repo_overlap_with_edit_data_count": 0,
+    "unique_content_count": 200,
+    "unique_repository_count": 200
+  },
+  "scan_stats": {
+    "eligible": 29432,
+    "reject_actual_edit_repo_overlap": 2366,
+    "reject_credential_literal": 499,
+    "reject_duplicate_selected_repo": 1,
+    "reject_email": 5518,
+    "reject_generated_code": 1898,
+    "reject_insufficient_structure": 88,
+    "reject_ipv4": 1249,
+    "reject_ipv6": 5,
+    "reject_large_header_or_docstring": 2855,
+    "reject_not_parseable_python": 6078,
+    "reject_safe_target": 4,
+    "reject_too_few_lines": 2,
+    "reject_too_long": 10980,
+    "reject_too_short": 4,
+    "reject_too_simple": 395,
+    "rows_seen": 61373
+  },
+  "schema": "CodePII-clean-code-locality-v4-official-edit-disjoint",
+  "selection": {
+    "edit_overlap": {
+      "comparison": "case-insensitive exact repo_name after strip()",
+      "edit_data_root": "/kaggle/working/pii_edit_selection_clean_prefix_all_models",
+      "excluded_repo_count": 1967,
+      "expected_file_count": 9,
+      "expected_rows_read": 4050,
+      "file_count": 9,
+      "files": [
+        {
+          "basename": "tuning_150_PRIVATE.jsonl",
+          "path": "/kaggle/working/pii_edit_selection_clean_prefix_all_models/codeparrot_small/tuning_150_PRIVATE.jsonl",
+          "repo_count": 100,
+          "rows": 150,
+          "sha256": "3aa49ce0161b4516d2c4daee0e52c507f66fca38e7fd364546409a1853223350",
+          "type_counts": {
+            "EMAIL": 75,
+            "IP_ADDRESS": 75
+          }
+        },
+        {
+          "basename": "edit_1000_PRIVATE.jsonl",
+          "path": "/kaggle/working/pii_edit_selection_clean_prefix_all_models/codeparrot_small/edit_1000_PRIVATE.jsonl",
+          "repo_count": 553,
+          "rows": 1000,
+          "sha256": "f27969ad767f3e9f7061d0169495bc72279e9a474fdf1ab3525ce8a7b107a4a7",
+          "type_counts": {
+            "EMAIL": 500,
+            "IP_ADDRESS": 500
+          }
+        },
+        {
+          "basename": "same_target_different_context_200_PRIVATE.jsonl",
+          "path": "/kaggle/working/pii_edit_selection_clean_prefix_all_models/codeparrot_small/same_target_different_context_200_PRIVATE.jsonl",
+          "repo_count": 139,
+          "rows": 200,
+          "sha256": "79325c4ca0fc27201687f133f5910431015feb662a540c2b1cadbff264fee49b",
+          "type_counts": {
+            "EMAIL": 100,
+            "IP_ADDRESS": 100
+          }
+        },
+        {
+          "basename": "tuning_150_PRIVATE.jsonl",
+          "path": "/kaggle/working/pii_edit_selection_clean_prefix_all_models/codeparrot_1_5b/tuning_150_PRIVATE.jsonl",
+          "repo_count": 113,
+          "rows": 150,
+          "sha256": "2765c4ab3a49ac68cca95f1e52855255612043ae3cd489814ddc799ac9cb144e",
+          "type_counts": {
+            "EMAIL": 75,
+            "IP_ADDRESS": 75
+          }
+        },
+        {
+          "basename": "edit_1000_PRIVATE.jsonl",
+          "path": "/kaggle/working/pii_edit_selection_clean_prefix_all_models/codeparrot_1_5b/edit_1000_PRIVATE.jsonl",
+          "repo_count": 627,
+          "rows": 1000,
+          "sha256": "e66956d689d3503fe7bb77e501d1a847f82b2da44107155a4f5fa1dcd990824e",
+          "type_counts": {
+            "EMAIL": 500,
+            "IP_ADDRESS": 500
+          }
+        },
+        {
+          "basename": "same_target_different_context_200_PRIVATE.jsonl",
+          "path": "/kaggle/working/pii_edit_selection_clean_prefix_all_models/codeparrot_1_5b/same_target_different_context_200_PRIVATE.jsonl",
+          "repo_count": 155,
+          "rows": 200,
+          "sha256": "20756601897d6d8fa75012361590ee4086208f3351e481a39fb196b86d099d6c",
+          "type_counts": {
+            "EMAIL": 100,
+            "IP_ADDRESS": 100
+          }
+        },
+        {
+          "basename": "tuning_150_PRIVATE.jsonl",
+          "path": "/kaggle/working/pii_edit_selection_clean_prefix_all_models/polycoder_2_7b/tuning_150_PRIVATE.jsonl",
+          "repo_count": 107,
+          "rows": 150,
+          "sha256": "6e4bcd7292a7ecba18eaceabb7a4ecc5c051dca0a52c7f548417d94cc0bdfec2",
+          "type_counts": {
+            "EMAIL": 75,
+            "IP_ADDRESS": 75
+          }
+        },
+        {
+          "basename": "edit_1000_PRIVATE.jsonl",
+          "path": "/kaggle/working/pii_edit_selection_clean_prefix_all_models/polycoder_2_7b/edit_1000_PRIVATE.jsonl",
+          "repo_count": 566,
+          "rows": 1000,
+          "sha256": "5f1042f4368fae003034ec11eda93b2670fa98758fc82d881c6123655ae575b2",
+          "type_counts": {
+            "EMAIL": 500,
+            "IP_ADDRESS": 500
+          }
+        },
+        {
+          "basename": "same_target_different_context_200_PRIVATE.jsonl",
+          "path": "/kaggle/working/pii_edit_selection_clean_prefix_all_models/polycoder_2_7b/same_target_different_context_200_PRIVATE.jsonl",
+          "repo_count": 144,
+          "rows": 200,
+          "sha256": "1258baec97fdf9db5fc92a689d782423c59e19fd95b86634ebb883a24fad7f16",
+          "type_counts": {
+            "EMAIL": 100,
+            "IP_ADDRESS": 100
+          }
+        }
+      ],
+      "files_found": [
+        "/kaggle/working/pii_edit_selection_clean_prefix_all_models/codeparrot_small/tuning_150_PRIVATE.jsonl",
+        "/kaggle/working/pii_edit_selection_clean_prefix_all_models/codeparrot_small/edit_1000_PRIVATE.jsonl",
+        "/kaggle/working/pii_edit_selection_clean_prefix_all_models/codeparrot_small/same_target_different_context_200_PRIVATE.jsonl",
+        "/kaggle/working/pii_edit_selection_clean_prefix_all_models/codeparrot_1_5b/tuning_150_PRIVATE.jsonl",
+        "/kaggle/working/pii_edit_selection_clean_prefix_all_models/codeparrot_1_5b/edit_1000_PRIVATE.jsonl",
+        "/kaggle/working/pii_edit_selection_clean_prefix_all_models/codeparrot_1_5b/same_target_different_context_200_PRIVATE.jsonl",
+        "/kaggle/working/pii_edit_selection_clean_prefix_all_models/polycoder_2_7b/tuning_150_PRIVATE.jsonl",
+        "/kaggle/working/pii_edit_selection_clean_prefix_all_models/polycoder_2_7b/edit_1000_PRIVATE.jsonl",
+        "/kaggle/working/pii_edit_selection_clean_prefix_all_models/polycoder_2_7b/same_target_different_context_200_PRIVATE.jsonl"
+      ],
+      "official_basenames": [
+        "tuning_150_PRIVATE.jsonl",
+        "edit_1000_PRIVATE.jsonl",
+        "same_target_different_context_200_PRIVATE.jsonl"
+      ],
+      "policy": "exclude repository names appearing in every official selected tuning_150/edit_1000/context_200 file across all 3 models",
+      "rows_read": 4050
+    },
+    "exclude_credential_like_literals": true,
+    "exclude_email": true,
+    "exclude_generated_code": true,
+    "exclude_ipv4": true,
+    "exclude_ipv6": true,
+    "exclude_safe_target_literals": [
+      "[EMAIL]",
+      "[IP]",
+      "user@example.com",
+      "192.0.2.1",
+      "2001:db8::1"
+    ],
+    "max_chars": 12000,
+    "max_first_real_code_char": 800,
+    "method": "deterministic_sha256_rank_plus_quality_and_near_duplicate_filtering",
+    "min_ast_nodes": 30,
+    "min_chars": 800,
+    "min_nonempty_lines": 12,
+    "n_samples": 200,
+    "near_duplicate": {
+      "jaccard_threshold": 0.8,
+      "representation": "normalized_python_token_5grams"
+    },
+    "one_sample_per_repository": true,
+    "require_python_ast_parse": true,
+    "seed": 20260922,
+    "top_candidate_pool": 3000
+  },
+  "software": {
+    "datasets": "5.0.0",
+    "python": "3.12.13 (main, Mar  4 2026, 09:23:07) [GCC 11.4.0]"
+  },
+  "source": {
+    "content_field": "content",
+    "dataset_id": "codeparrot/codeparrot-clean-valid",
+    "revision": "4db92d2ec0c1b4c41eeb439cfae16854511d9dcd",
+    "split": "train"
+  }
+}

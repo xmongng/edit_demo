@@ -1,0 +1,27 @@
+alg_name: "memoedit"
+model_name: "codeparrot/codeparrot-small"
+model_revision: "e7e4f5d39319551a760f07c0e1035e379617c721"
+stats_dir: "./data/stats"
+device: 0
+layers: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+clamp_norm_factor: 0.75
+clamp_delta_norm_factor: 1.2
+layer_selection: "all"
+fact_token: "subject_last"
+v_num_grad_steps: 20
+v_lr: 5e-1
+v_loss_layer: 11
+v_weight_decay: 0.5
+kl_factor: 0.0625
+mom2_adjustment: true
+mom2_update_weight: 15000
+rewrite_module_tmp: "transformer.h.{}.mlp.c_proj"
+layer_module_tmp: "transformer.h.{}"
+mlp_module_tmp: "transformer.h.{}.mlp"
+attn_module_tmp: "transformer.h.{}.attn"
+ln_f_module: "transformer.ln_f"
+lm_head_module: "transformer.wte"
+mom2_dataset: "wikitext"
+mom2_n_samples: 100000
+mom2_dtype: "float32"
+model_parallel: false

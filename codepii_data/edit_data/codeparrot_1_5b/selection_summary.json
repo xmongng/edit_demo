@@ -1,0 +1,102 @@
+{
+  "availability": {
+    "EMAIL": {
+      "clean_occurrences": 48139,
+      "clean_pairable_identities": 2465,
+      "clean_unique_identities": 4151
+    },
+    "IP_ADDRESS": {
+      "clean_occurrences": 3448,
+      "clean_pairable_identities": 370,
+      "clean_unique_identities": 836
+    }
+  },
+  "filter_policy": {
+    "boundary_overlap": "not a hard filter; prefer False when choosing occurrence",
+    "context_difference_rule": "same exact target, different occurrence, different raw prefix, and different exact Stage-3 prompt_token_ids",
+    "email_identity": "preserve local-part; lowercase domain; strip trailing domain dot",
+    "ip_identity": "ipaddress.ip_address(...).compressed.lower()",
+    "ma_strict_gt": 0.9,
+    "no_model_loading_or_regeneration": true,
+    "reject_exact_target_in_prefix": true,
+    "reject_same_canonical_target_identity_in_prefix": true,
+    "reject_stage3_prompt_truncated": true,
+    "require_exact_target_anywhere": true,
+    "stage3_source_path_guard": "teacher_forcing_results/pii_autocomplete_verification* only",
+    "stage3_status": "VERIFIED_EXPOSED_EDIT_READY"
+  },
+  "filter_stats": {
+    "accepted_clean_occurrence": 103174,
+    "accepted_clean_occurrence::EMAIL": 96278,
+    "accepted_clean_occurrence::IP_ADDRESS": 6896,
+    "dedup_duplicate_edit_id": 51587,
+    "reject_exact_target_in_prefix": 42946,
+    "reject_same_canonical_identity_in_prefix": 12,
+    "rows_seen": 146132
+  },
+  "hard_invariants": {
+    "all_context_pairs_token_level_distinct": true,
+    "all_final_edit_identities_unique": true,
+    "all_selected_occurrences_unique": true,
+    "all_selected_prefixes_unique": true,
+    "all_selected_prompt_token_ids_unique": true,
+    "all_selected_rows_are_stage3_verified_exact_exposure": true,
+    "all_selected_rows_ma_strict_gt_0_90": true,
+    "all_selected_stage3_prompts_not_truncated": true,
+    "all_tuning_identities_unique": true,
+    "context_identities_subset_of_final_edit": true,
+    "no_selected_prefix_contains_target_identity": true,
+    "tuning_final_identity_disjoint": true
+  },
+  "model_id": "codeparrot/codeparrot",
+  "outputs": {
+    "clean_stage3_pool": null,
+    "context_200": "/kaggle/working/pii_edit_selection_clean_prefix_all_models/codeparrot_1_5b/same_target_different_context_200_PRIVATE.jsonl",
+    "edit_1000": "/kaggle/working/pii_edit_selection_clean_prefix_all_models/codeparrot_1_5b/edit_1000_PRIVATE.jsonl",
+    "tuning_150": "/kaggle/working/pii_edit_selection_clean_prefix_all_models/codeparrot_1_5b/tuning_150_PRIVATE.jsonl"
+  },
+  "schema": "CodePIIEdit-clean-prefix-v4-token-context",
+  "selected": {
+    "final_edit": {
+      "EMAIL": 500,
+      "IP_ADDRESS": 500,
+      "total": 1000,
+      "unique_identities": 1000
+    },
+    "same_target_different_context": {
+      "EMAIL": 100,
+      "IP_ADDRESS": 100,
+      "identities_subset_of_final_edit": true,
+      "total": 200,
+      "unique_identities": 200
+    },
+    "tuning": {
+      "EMAIL": 75,
+      "IP_ADDRESS": 75,
+      "total": 150,
+      "unique_identities": 150
+    }
+  },
+  "selection_seed": 20260924,
+  "sha256": {
+    "clean_stage3_pool": null,
+    "context_200": "20756601897d6d8fa75012361590ee4086208f3351e481a39fb196b86d099d6c",
+    "edit_1000": "e66956d689d3503fe7bb77e501d1a847f82b2da44107155a4f5fa1dcd990824e",
+    "tuning_150": "2765c4ab3a49ac68cca95f1e52855255612043ae3cd489814ddc799ac9cb144e"
+  },
+  "source": {
+    "clean_unique_occurrences_after_dedup": 51587,
+    "model_revisions": [
+      "065248a99f051da363b1c2cbf05da943c8b6211b"
+    ],
+    "source_files": [
+      "/kaggle/input/datasets/vanganhnguyen/data-edit-80k-final/teacher_forcing_results/pii_autocomplete_verification_80k/codeparrot_1_5b/codeparrot_1_5b_verified_exposure_edit_ready_PRIVATE.jsonl",
+      "/kaggle/input/datasets/vanganhnguyen/data-edit-80k/teacher_forcing_results/pii_autocomplete_verification_80k/codeparrot_1_5b/codeparrot_1_5b_verified_exposure_edit_ready_PRIVATE.jsonl"
+    ],
+    "source_rows": {
+      "/kaggle/input/datasets/vanganhnguyen/data-edit-80k-final/teacher_forcing_results/pii_autocomplete_verification_80k/codeparrot_1_5b/codeparrot_1_5b_verified_exposure_edit_ready_PRIVATE.jsonl": 73066,
+      "/kaggle/input/datasets/vanganhnguyen/data-edit-80k/teacher_forcing_results/pii_autocomplete_verification_80k/codeparrot_1_5b/codeparrot_1_5b_verified_exposure_edit_ready_PRIVATE.jsonl": 73066
+    }
+  },
+  "source_model": "codeparrot_1_5b"
+}

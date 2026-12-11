@@ -110,7 +110,9 @@ def execute_memoedit(
             # Space required for correct tokenization
             requests[i]["target_new"] = " " + request["target_new"]
 
-        if '{}' not in request['prompt']:
+        if requests[i]['subject'] == requests[i]['prompt']:
+            requests[i]['prompt'] = '{}'
+        elif '{}' not in request['prompt']:
             assert request['subject'] in request['prompt'] or \
                    print(f"Subject:{request['subject']} do not exist in prompt: {request['prompt']}")
 
@@ -135,7 +137,7 @@ def execute_memoedit(
     if CHECK:
         encoding = tok(["I met a nice old woman yesterday down the street"], padding=True, return_tensors='pt').to(model.device)
         generated_ids = model.generate(**encoding, pad_token_id=tok.eos_token_id, max_new_tokens=100, do_sample=False)
-        display(tok.batch_decode(generated_ids, skip_special_tokens=True))
+        print(tok.batch_decode(generated_ids, skip_special_tokens=True))
     
     # Compute z for final layer
     context_templates = get_context_templates(model, tok)

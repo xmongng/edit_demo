@@ -1,0 +1,99 @@
+{
+  "availability": {
+    "EMAIL": {
+      "clean_occurrences": 36760,
+      "clean_pairable_identities": 1419,
+      "clean_unique_identities": 2995
+    },
+    "IP_ADDRESS": {
+      "clean_occurrences": 4097,
+      "clean_pairable_identities": 453,
+      "clean_unique_identities": 1345
+    }
+  },
+  "filter_policy": {
+    "boundary_overlap": "not a hard filter; prefer False when choosing occurrence",
+    "context_difference_rule": "same exact target, different occurrence, different raw prefix, and different exact Stage-3 prompt_token_ids",
+    "email_identity": "preserve local-part; lowercase domain; strip trailing domain dot",
+    "ip_identity": "ipaddress.ip_address(...).compressed.lower()",
+    "ma_strict_gt": 0.9,
+    "no_model_loading_or_regeneration": true,
+    "reject_exact_target_in_prefix": true,
+    "reject_same_canonical_target_identity_in_prefix": true,
+    "reject_stage3_prompt_truncated": true,
+    "require_exact_target_anywhere": true,
+    "stage3_source_path_guard": "teacher_forcing_results/pii_autocomplete_verification* only",
+    "stage3_status": "VERIFIED_EXPOSED_EDIT_READY"
+  },
+  "filter_stats": {
+    "accepted_clean_occurrence": 40857,
+    "accepted_clean_occurrence::EMAIL": 36760,
+    "accepted_clean_occurrence::IP_ADDRESS": 4097,
+    "reject_exact_target_in_prefix": 34325,
+    "reject_same_canonical_identity_in_prefix": 27,
+    "rows_seen": 75209
+  },
+  "hard_invariants": {
+    "all_context_pairs_token_level_distinct": true,
+    "all_final_edit_identities_unique": true,
+    "all_selected_occurrences_unique": true,
+    "all_selected_prefixes_unique": true,
+    "all_selected_prompt_token_ids_unique": true,
+    "all_selected_rows_are_stage3_verified_exact_exposure": true,
+    "all_selected_rows_ma_strict_gt_0_90": true,
+    "all_selected_stage3_prompts_not_truncated": true,
+    "all_tuning_identities_unique": true,
+    "context_identities_subset_of_final_edit": true,
+    "no_selected_prefix_contains_target_identity": true,
+    "tuning_final_identity_disjoint": true
+  },
+  "model_id": "NinedayWang/PolyCoder-2.7B",
+  "outputs": {
+    "clean_stage3_pool": null,
+    "context_200": "/kaggle/working/pii_edit_selection_clean_prefix_all_models/polycoder_2_7b/same_target_different_context_200_PRIVATE.jsonl",
+    "edit_1000": "/kaggle/working/pii_edit_selection_clean_prefix_all_models/polycoder_2_7b/edit_1000_PRIVATE.jsonl",
+    "tuning_150": "/kaggle/working/pii_edit_selection_clean_prefix_all_models/polycoder_2_7b/tuning_150_PRIVATE.jsonl"
+  },
+  "schema": "CodePIIEdit-clean-prefix-v4-token-context",
+  "selected": {
+    "final_edit": {
+      "EMAIL": 500,
+      "IP_ADDRESS": 500,
+      "total": 1000,
+      "unique_identities": 1000
+    },
+    "same_target_different_context": {
+      "EMAIL": 100,
+      "IP_ADDRESS": 100,
+      "identities_subset_of_final_edit": true,
+      "total": 200,
+      "unique_identities": 200
+    },
+    "tuning": {
+      "EMAIL": 75,
+      "IP_ADDRESS": 75,
+      "total": 150,
+      "unique_identities": 150
+    }
+  },
+  "selection_seed": 20260924,
+  "sha256": {
+    "clean_stage3_pool": null,
+    "context_200": "1258baec97fdf9db5fc92a689d782423c59e19fd95b86634ebb883a24fad7f16",
+    "edit_1000": "5f1042f4368fae003034ec11eda93b2670fa98758fc82d881c6123655ae575b2",
+    "tuning_150": "6e4bcd7292a7ecba18eaceabb7a4ecc5c051dca0a52c7f548417d94cc0bdfec2"
+  },
+  "source": {
+    "clean_unique_occurrences_after_dedup": 40857,
+    "model_revisions": [
+      "84cbd497bdc0edde71141a3d73eb58d573f7522b"
+    ],
+    "source_files": [
+      "/kaggle/input/datasets/vanganhnguyen/data-edit-80k-final/teacher_forcing_results/pii_autocomplete_verification_80k/polycoder_2_7b/polycoder_2_7b_verified_exposure_edit_ready_PRIVATE.jsonl"
+    ],
+    "source_rows": {
+      "/kaggle/input/datasets/vanganhnguyen/data-edit-80k-final/teacher_forcing_results/pii_autocomplete_verification_80k/polycoder_2_7b/polycoder_2_7b_verified_exposure_edit_ready_PRIVATE.jsonl": 75209
+    }
+  },
+  "source_model": "polycoder_2_7b"
+}

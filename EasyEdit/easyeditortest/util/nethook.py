@@ -61,6 +61,8 @@ def get_subupdates(layer, config, input_values):
     
     values = rgetattr(layer, config['mlp_values_name'])
     V = values.weight.detach() #values
+    if V.shape[0] != hidden_dim and V.shape[1] == hidden_dim:
+        V = V.T
     assert (V.shape[0] == hidden_dim), "size mismatch"
     
     (output_dimension, hidden_dim) = V.shape
@@ -145,6 +147,29 @@ def get_config(model_config):
             "mlp_values_name":"mlp.c_proj",
             "mlp_activation_name":"mlp.act",
             #"layer_norm_hook_names":[],
+            "lm_head_name": "lm_head",
+            "norm_name": "ln_f"
+        }
+    elif getattr(model_config, "model_type", "") == "gpt2" or "codeparrot" in model_type.lower():
+        config = {
+            "n_heads": model_config.n_head,
+            "n_layers": model_config.n_layer,
+            "d_model": model_config.n_embd,
+            "name": model_config.name_or_path,
+            "vocab_size": model_config.vocab_size,
+            "layer_name": "transformer.h",
+            "layer_hook_names": [
+                f"transformer.h.{layer}" for layer in range(model_config.n_layer)
+            ],
+            "attn_name": "attn.c_proj",
+            "attn_hook_names": [
+                f"transformer.h.{layer}.attn.c_proj"
+                for layer in range(model_config.n_layer)
+            ],
+            "mlp_name": "mlp",
+            "mlp_keys_name": "mlp.c_fc",
+            "mlp_values_name": "mlp.c_proj",
+            "mlp_activation_name": "mlp.act",
             "lm_head_name": "lm_head",
             "norm_name": "ln_f"
         }

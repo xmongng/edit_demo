@@ -1,5 +1,5 @@
 from dataclasses import dataclass
-from typing import List, Literal
+from typing import List, Literal, Optional
 
 from ...util.hparams import HyperParams
 import yaml
@@ -44,6 +44,7 @@ class memoeditHyperParams(HyperParams):
     max_length: int = 40
     batch_size: int = 1
     model_parallel: bool = False
+    model_revision: Optional[str] = None
 
     @classmethod
     def from_hparams(cls, hparams_name_or_path: str):

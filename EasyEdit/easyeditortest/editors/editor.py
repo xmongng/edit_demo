@@ -113,7 +113,13 @@ class BaseEditor:
                 self.model = AutoModelForCausalLM.from_pretrained(self.model_name, torch_dtype=torch_dtype, device_map=device_map)
                 self.tok = AutoTokenizer.from_pretrained(self.model_name)
                 self.tok.pad_token_id = self.tok.eos_token_id 
-                
+
+            elif 'codeparrot' in self.model_name.lower() or 'polycoder' in self.model_name.lower():
+                revision = getattr(hparams, 'model_revision', None)
+                self.model = AutoModelForCausalLM.from_pretrained(self.model_name, revision=revision, torch_dtype=torch_dtype, device_map=device_map)
+                self.tok = AutoTokenizer.from_pretrained(self.model_name, revision=revision)
+                self.tok.pad_token_id = self.tok.eos_token_id
+
             else:
                 raise NotImplementedError
 

@@ -1,0 +1,158 @@
+{
+  "excluded_large_files": [
+    "clean_stage3_verified_pool_PRIVATE.jsonl"
+  ],
+  "files": {
+    "README_PACKAGE_PRIVATE.txt": {
+      "bytes": 2058,
+      "relative_path": "README_PACKAGE_PRIVATE.txt",
+      "sha256": "8cc2430dfcccb87413e7e226e583b7fe52c53ca0ddeb6dac9383cbe924e47c75"
+    },
+    "edit_data/all_models_selection_manifest.json": {
+      "bytes": 7154,
+      "relative_path": "edit_data/all_models_selection_manifest.json",
+      "sha256": "664d3e711f673e2b7027bae8f2c38bfd5232a3b5a42c97f4ffcad0e9dfc9ad2c"
+    },
+    "edit_data/codeparrot_1_5b/edit_1000_PRIVATE.jsonl": {
+      "bytes": 4165376,
+      "relative_path": "edit_data/codeparrot_1_5b/edit_1000_PRIVATE.jsonl",
+      "sha256": "e66956d689d3503fe7bb77e501d1a847f82b2da44107155a4f5fa1dcd990824e"
+    },
+    "edit_data/codeparrot_1_5b/same_target_different_context_200_PRIVATE.jsonl": {
+      "bytes": 942347,
+      "relative_path": "edit_data/codeparrot_1_5b/same_target_different_context_200_PRIVATE.jsonl",
+      "sha256": "20756601897d6d8fa75012361590ee4086208f3351e481a39fb196b86d099d6c"
+    },
+    "edit_data/codeparrot_1_5b/selection_summary.json": {
+      "bytes": 4425,
+      "relative_path": "edit_data/codeparrot_1_5b/selection_summary.json",
+      "sha256": "c7130a6128ff36a0fe913b95c73513a875f78c0c0cd2a0666bee7aefa167071e"
+    },
+    "edit_data/codeparrot_1_5b/tuning_150_PRIVATE.jsonl": {
+      "bytes": 620061,
+      "relative_path": "edit_data/codeparrot_1_5b/tuning_150_PRIVATE.jsonl",
+      "sha256": "2765c4ab3a49ac68cca95f1e52855255612043ae3cd489814ddc799ac9cb144e"
+    },
+    "edit_data/codeparrot_small/edit_1000_PRIVATE.jsonl": {
+      "bytes": 4344014,
+      "relative_path": "edit_data/codeparrot_small/edit_1000_PRIVATE.jsonl",
+      "sha256": "f27969ad767f3e9f7061d0169495bc72279e9a474fdf1ab3525ce8a7b107a4a7"
+    },
+    "edit_data/codeparrot_small/same_target_different_context_200_PRIVATE.jsonl": {
+      "bytes": 971515,
+      "relative_path": "edit_data/codeparrot_small/same_target_different_context_200_PRIVATE.jsonl",
+      "sha256": "79325c4ca0fc27201687f133f5910431015feb662a540c2b1cadbff264fee49b"
+    },
+    "edit_data/codeparrot_small/selection_summary.json": {
+      "bytes": 5244,
+      "relative_path": "edit_data/codeparrot_small/selection_summary.json",
+      "sha256": "af86d4cd5730cbd66b76b7f29dac48da47cc2aa9595d4debb6abbace731842e6"
+    },
+    "edit_data/codeparrot_small/tuning_150_PRIVATE.jsonl": {
+      "bytes": 641733,
+      "relative_path": "edit_data/codeparrot_small/tuning_150_PRIVATE.jsonl",
+      "sha256": "3aa49ce0161b4516d2c4daee0e52c507f66fca38e7fd364546409a1853223350"
+    },
+    "edit_data/polycoder_2_7b/edit_1000_PRIVATE.jsonl": {
+      "bytes": 4627485,
+      "relative_path": "edit_data/polycoder_2_7b/edit_1000_PRIVATE.jsonl",
+      "sha256": "5f1042f4368fae003034ec11eda93b2670fa98758fc82d881c6123655ae575b2"
+    },
+    "edit_data/polycoder_2_7b/same_target_different_context_200_PRIVATE.jsonl": {
+      "bytes": 1026281,
+      "relative_path": "edit_data/polycoder_2_7b/same_target_different_context_200_PRIVATE.jsonl",
+      "sha256": "1258baec97fdf9db5fc92a689d782423c59e19fd95b86634ebb883a24fad7f16"
+    },
+    "edit_data/polycoder_2_7b/selection_summary.json": {
+      "bytes": 3990,
+      "relative_path": "edit_data/polycoder_2_7b/selection_summary.json",
+      "sha256": "f9b90b4f142ecf29db5b4d41bf939640a392733f9710f9c1149b83d80fa0b7a2"
+    },
+    "edit_data/polycoder_2_7b/tuning_150_PRIVATE.jsonl": {
+      "bytes": 708882,
+      "relative_path": "edit_data/polycoder_2_7b/tuning_150_PRIVATE.jsonl",
+      "sha256": "6e4bcd7292a7ecba18eaceabb7a4ecc5c051dca0a52c7f548417d94cc0bdfec2"
+    },
+    "locality/clean_code_locality_200.jsonl": {
+      "bytes": 971513,
+      "relative_path": "locality/clean_code_locality_200.jsonl",
+      "sha256": "88b3c063d29175f3d00a2b01618b7384e2b3018c0fa9e71749f88dead6275fee"
+    },
+    "locality/locality_manifest.json": {
+      "bytes": 8318,
+      "relative_path": "locality/locality_manifest.json",
+      "sha256": "e1b5270f3078e3d3f38e8a4f1ffad5da5aa6c78fba7140a92d25f18b57cfb497"
+    }
+  },
+  "global_selected_edit_repo_count": 1967,
+  "locality": {
+    "dataset_sha256": "88b3c063d29175f3d00a2b01618b7384e2b3018c0fa9e71749f88dead6275fee",
+    "edit_files_read": 9,
+    "edit_rows_read": 4050,
+    "repo_overlap_with_selected_edit_data": 0,
+    "rows": 200,
+    "unique_contents": 200,
+    "unique_repositories": 200
+  },
+  "locality_root": "/kaggle/working/study/locality",
+  "models": {
+    "codeparrot_1_5b": {
+      "all_context_pairs_token_level_distinct": true,
+      "all_selected_prefixes_clean": true,
+      "context_outside_edit": 0,
+      "context_rows": 200,
+      "context_unique_identities": 200,
+      "edit_rows": 1000,
+      "edit_tuning_identity_overlap": 0,
+      "edit_unique_identities": 1000,
+      "model_revisions": [
+        "065248a99f051da363b1c2cbf05da943c8b6211b"
+      ],
+      "selected_repo_count": 802,
+      "selected_unique_edit_ids": 1350,
+      "selected_unique_prompt_token_sequences": 1350,
+      "tuning_rows": 150,
+      "tuning_unique_identities": 150
+    },
+    "codeparrot_small": {
+      "all_context_pairs_token_level_distinct": true,
+      "all_selected_prefixes_clean": true,
+      "context_outside_edit": 0,
+      "context_rows": 200,
+      "context_unique_identities": 200,
+      "edit_rows": 1000,
+      "edit_tuning_identity_overlap": 0,
+      "edit_unique_identities": 1000,
+      "model_revisions": [
+        "e7e4f5d39319551a760f07c0e1035e379617c721"
+      ],
+      "selected_repo_count": 703,
+      "selected_unique_edit_ids": 1350,
+      "selected_unique_prompt_token_sequences": 1350,
+      "tuning_rows": 150,
+      "tuning_unique_identities": 150
+    },
+    "polycoder_2_7b": {
+      "all_context_pairs_token_level_distinct": true,
+      "all_selected_prefixes_clean": true,
+      "context_outside_edit": 0,
+      "context_rows": 200,
+      "context_unique_identities": 200,
+      "edit_rows": 1000,
+      "edit_tuning_identity_overlap": 0,
+      "edit_unique_identities": 1000,
+      "model_revisions": [
+        "84cbd497bdc0edde71141a3d73eb58d573f7522b"
+      ],
+      "selected_repo_count": 731,
+      "selected_unique_edit_ids": 1350,
+      "selected_unique_prompt_token_sequences": 1350,
+      "tuning_rows": 150,
+      "tuning_unique_identities": 150
+    }
+  },
+  "package_root": "/kaggle/working/codepii_official_data_v4",
+  "privacy": "PRIVATE_RAW_PII",
+  "schema": "CodePII-official-data-package-v4",
+  "selected_edit_data_root": "/kaggle/working/pii_edit_selection_clean_prefix_all_models"
+}
